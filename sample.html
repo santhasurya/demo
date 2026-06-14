@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFest 2026 | Event Registration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f4f6fc;
+      color: #333;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .07em;
+      padding: 6px 18px;
+      margin-bottom: 24px;
+      color: #fff;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 38px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, opacity .15s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+    }
+
+    .btn:active {
+      transform: translateY(-1px);
+      opacity: .9;
+    }
+
+    .btn-reg {
+      background: #2ecc71;
+      color: #fff;
+    }
+
+    .btn-pay {
+      background: #ff9800;
+      color: #fff;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      width: 90%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 70px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #2575fc;
+      margin-bottom: 40px;
+    }
+
+    /* ── EVENT DETAILS ── */
+    .details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 28px 20px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+      transition: transform .25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card h3 {
+      color: #6a11cb;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 15px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    /* ── HIGHLIGHTS ── */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 18px;
+    }
+
+    .highlight-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 30px 16px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+      transition: transform .25s ease;
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .icon {
+      font-size: 2.6rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .highlight-card h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    /* ── SPEAKER ── */
+    .speaker {
+      background: #fff;
+      padding: 44px 36px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+    }
+
+    .speaker-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 auto 20px;
+    }
+
+    .speaker h3 {
+      color: #6a11cb;
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .speaker .role {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 16px;
+    }
+
+    .speaker p {
+      font-size: 15px;
+      line-height: 1.85;
+      color: #555;
+    }
+
+    /* ── CTA ── */
+    .cta {
+      background: linear-gradient(135deg, #2575fc, #6a11cb);
+      color: #fff;
+      text-align: center;
+      padding: 80px 24px;
+    }
+
+    .cta h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      max-width: 660px;
+      margin: 0 auto 34px;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.88);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1f2937;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 22px;
+      font-size: 13px;
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 24px;
+      padding: 40px 32px 32px;
+      text-align: center;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+      animation: popIn .25s cubic-bezier(.34,1.56,.64,1) both;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to   { transform: scale(1);    opacity: 1; }
+    }
+
+    .modal-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin: 0 auto 20px;
+    }
+
+    .modal-icon.green  { background: #e8f8f0; }
+    .modal-icon.orange { background: #fff4e5; }
+
+    .modal h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #1a1a2e;
+    }
+
+    .modal p {
+      font-size: 14px;
+      line-height: 1.75;
+      color: #666;
+      margin-bottom: 28px;
+    }
+
+    .modal-ok {
+      width: 100%;
+      padding: 14px;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      color: #fff;
+      transition: opacity .2s;
+    }
+
+    .modal-ok:hover  { opacity: .88; }
+    .modal-ok.green  { background: #2ecc71; }
+    .modal-ok.orange { background: #ff9800; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .cta h2 { font-size: 1.7rem; }
+      .section-title { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">SKCT Coimbatore &nbsp;·&nbsp; 25 July 2026</div>
+      <h1>🎉 TechFest 2026</h1>
+      <p>
+        Join the biggest college technology festival featuring coding contests,
+        AI workshops, hackathons, gaming tournaments, guest speakers,
+        and exciting prizes worth remembering.
+      </p>
+      <div class="btn-row">
+        <button class="btn btn-reg" onclick="showModal('register')">
+          ✅ Register Now
+        </button>
+        <button class="btn btn-pay" onclick="showModal('pay')">
+          💳 Pay Registration Fee
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENT DETAILS -->
+  <section class="container">
+    <h2 class="section-title">📅 Event Details</h2>
+    <div class="details">
+      <div class="card"><h3>Date</h3><p>25 July 2026</p></div>
+      <div class="card"><h3>Time</h3><p>9:00 AM – 6:00 PM</p></div>
+      <div class="card"><h3>Venue</h3><p>SKCT Auditorium, Coimbatore</p></div>
+      <div class="card"><h3>Fee</h3><p>₹299</p></div>
+      <div class="card"><h3>Team Size</h3><p>1–4 Members</p></div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section class="container" style="padding-top:0">
+    <h2 class="section-title">🎯 Event Highlights</h2>
+    <div class="highlights">
+      <div class="highlight-card"><span class="icon">🏆</span><h3>Coding Contest</h3></div>
+      <div class="highlight-card"><span class="icon">🤖</span><h3>AI Workshop</h3></div>
+      <div class="highlight-card"><span class="icon">💡</span><h3>Project Expo</h3></div>
+      <div class="highlight-card"><span class="icon">🎮</span><h3>Gaming Tournament</h3></div>
+      <div class="highlight-card"><span class="icon">🎤</span><h3>Guest Speakers</h3></div>
+      <div class="highlight-card"><span class="icon">🎁</span><h3>Exciting Prizes</h3></div>
+    </div>
+  </section>
+
+  <!-- FEATURED SPEAKER -->
+  <section class="container" style="padding-top:0">
+    <h2 class="section-title">👨‍💻 Featured Speaker</h2>
+    <div class="speaker">
+      <div class="speaker-avatar">AK</div>
+      <h3>Dr. Arjun Kumar</h3>
+      <p class="role">Senior Software Engineer · 12+ years of industry experience</p>
+      <p>
+        A passionate mentor and speaker at national technology conferences,
+        inspiring thousands of students to build successful careers in tech
+        and beyond.
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Ready to Be Part of TechFest 2026?</h2>
+    <p>
+      Don't miss this opportunity to learn, compete, network,
+      and win exciting prizes. Secure your spot today!
+    </p>
+    <div class="btn-row">
+      <button class="btn btn-reg" onclick="showModal('register')">
+        ✅ Register Now
+      </button>
+      <button class="btn btn-pay" onclick="showModal('pay')">
+        💳 Pay Registration Fee
+      </button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>© 2026 TechFest &nbsp;|&nbsp; Designed with ❤️ for College Events</footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+    <div class="modal" id="modalBox">
+      <div class="modal-icon green" id="modalIcon">✅</div>
+      <h3 id="modalTitle">Registered Successfully!</h3>
+      <p id="modalDesc">
+        You're all set for TechFest 2026. Check your email for confirmation details.
+      </p>
+      <button class="modal-ok green" id="modalOkBtn" onclick="handleOk()">OK</button>
+    </div>
+  </div>
+
+  <script>
+    var currentType = 'register';
+
+    function showModal(type) {
+      currentType = type;
+
+      var icon  = document.getElementById('modalIcon');
+      var title = document.getElementById('modalTitle');
+      var desc  = document.getElementById('modalDesc');
+      var btn   = document.getElementById('modalOkBtn');
+
+      if (type === 'register') {
+        icon.textContent  = '✅';
+        icon.className    = 'modal-icon green';
+        title.textContent = 'Registered Successfully!';
+        desc.textContent  = "You're all set for TechFest 2026. Check your email for your confirmation and event details.";
+        btn.className     = 'modal-ok green';
+      } else {
+        icon.textContent  = '💳';
+        icon.className    = 'modal-icon orange';
+        title.textContent = 'Payment Successful!';
+        desc.textContent  = 'Your payment of ₹299 has been received. Your registration is now fully confirmed. See you at TechFest!';
+        btn.className     = 'modal-ok orange';
+      }
+
+      document.getElementById('modalOverlay').classList.add('active');
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('modalOverlay')) {
+        handleOk();
+      }
+    }
+
+    function handleOk() {
+      document.getElementById('modalOverlay').classList.remove('active');
+
+      // ── Navigate back to the native app ──────────────────────────────
+      // iOS (WKWebView) — register a handler named "closeWebView" in Swift:
+      //   WKWebViewConfiguration.userContentController
+      //     .add(self, name: "closeWebView")
+      // Android WebView — expose a bridge object named "AndroidBridge"
+      try {
+        if (window.webkit &&
+            window.webkit.messageHandlers &&
+            window.webkit.messageHandlers.closeWebView) {
+          window.webkit.messageHandlers.closeWebView.postMessage({
+            action: 'close',
+            type: currentType
+          });
+          return;
+        }
+
+        if (window.AndroidBridge && typeof window.AndroidBridge.close === 'function') {
+          window.AndroidBridge.close();
+          return;
+        }
+
+        // Universal fallback — go back in history (works if app pushed a web URL)
+        window.history.back();
+
+      } catch (err) {
+        window.history.back();
+      }
+    }
+  </script>
+
+</body>
+</html>
